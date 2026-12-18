@@ -150,7 +150,7 @@ func stageAndMove(parent, srcDir, dest string) error {
 // fill makes the staging directory readable like any other package directory
 // and copies srcDir into it.
 func fill(staging, srcDir string) error {
-	if err := os.Chmod(staging, paths.DirPerm); err != nil {
+	if err := os.Chmod(staging, paths.DirPerm); err != nil { //nolint: gosec // a directory needs its execute bit
 		return fmt.Errorf("could not set permissions on %q: %w", staging, err)
 	}
 	return pkgfiles.CopyTree(srcDir, staging)

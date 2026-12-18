@@ -91,7 +91,7 @@ func Remove(path string) error {
 
 // WriteFile writes data to path with FilePerm.
 func WriteFile(path string, data []byte) error {
-	if err := os.WriteFile(path, data, FilePerm); err != nil {
+	if err := os.WriteFile(path, data, FilePerm); err != nil { //nolint: gosec // these files are meant to be readable
 		return fmt.Errorf("could not write file %q: %w", path, err)
 	}
 	return nil
