@@ -10,9 +10,9 @@ import (
 var compilerCmd = &cobra.Command{
 	Use:   "compiler",
 	Short: "Manage the compilers gotpm runs.",
-	Long: `Move the project's compiler pin, and see and delete the compilers in
-gotpm's compiler directory, the ones 'gotpm run' runs, one directory per
-version. Like the font directory, it is not cache: 'gotpm cache clear' leaves
+	Long: `Move the project's compiler pin, and install, see and delete the
+compilers in gotpm's compiler directory, the ones 'gotpm run' runs, one
+directory per version. Like the font directory, it is not cache: 'gotpm cache clear' leaves
 it alone.`,
 }
 
@@ -28,6 +28,18 @@ declared dependencies, is refused.`,
 gotpm compiler pin`,
 	Args: cobra.MaximumNArgs(1),
 	RunE: CompilerPinRunner,
+}
+
+var compilerInstallCmd = &cobra.Command{
+	Use:   "install [version]",
+	Short: "Install a compiler into the compiler directory.",
+	Long: `Install a compiler into the compiler directory. Without a version the
+latest stable release is installed; a pre-release is installed only when named.
+No project is read and nothing is pinned: 'gotpm compiler pin' does that.`,
+	Example: `gotpm compiler install 0.13.1
+gotpm compiler install`,
+	Args: cobra.MaximumNArgs(1),
+	RunE: CompilerInstallRunner,
 }
 
 var compilerListCmd = &cobra.Command{
@@ -53,11 +65,15 @@ it: the next 'gotpm run' in that project installs it again.`,
 
 func init() {
 	rootCmd.AddCommand(compilerCmd)
-	compilerCmd.AddCommand(compilerPinCmd, compilerListCmd, compilerUninstallCmd)
+	compilerCmd.AddCommand(compilerPinCmd, compilerInstallCmd, compilerListCmd, compilerUninstallCmd)
 }
 
 func CompilerPinRunner(cmd *cobra.Command, args []string) error {
 	return compiler.Pin(cmd.Context(), firstArg(args), ui.Stdout(), newLogger(cmd))
+}
+
+func CompilerInstallRunner(cmd *cobra.Command, args []string) error {
+	return compiler.Install(cmd.Context(), firstArg(args), ui.Stdout(), newLogger(cmd))
 }
 
 func CompilerListRunner(cmd *cobra.Command, _ []string) error {

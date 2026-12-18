@@ -173,6 +173,14 @@ $ gotpm compiler uninstall 0.12.0
 info: uninstalled compiler 0.12.0
 ```
 
+`compiler install` fetches a compiler ahead of time and pins nothing. Without a
+version it installs the latest stable release.
+
+```console
+$ gotpm compiler install 0.13.1
+info: installed compiler 0.13.1
+```
+
 Uninstalling a compiler some project pins is allowed. The compiler directory
 knows nothing about projects; the next `run` in that project installs it again.
 

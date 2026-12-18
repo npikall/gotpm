@@ -1,5 +1,6 @@
 // Package compiler implements the compiler command: it moves the project's
-// compiler pin, and shows and deletes the compilers in the compiler directory.
+// compiler pin, and installs, shows and deletes the compilers in the compiler
+// directory.
 package compiler
 
 import (
@@ -68,6 +69,29 @@ func movePin(project *deps.Project, version string, out io.Writer) error {
 	} else {
 		ui.Finfof(out, "moved the compiler pin from %s to %s in %s", previous, version, project.File)
 	}
+	return nil
+}
+
+// Install installs version into the compiler directory, or the latest stable
+// release when version is "". It reads no project and pins nothing.
+func Install(ctx context.Context, version string, out io.Writer, logger *log.Logger) error {
+	dir, err := compilers.OpenDir()
+	if err != nil {
+		return err
+	}
+	if version == "" {
+		if version, err = latest(ctx); err != nil {
+			return err
+		}
+	}
+	if _, err := dir.Binary(version); err == nil {
+		ui.Finfof(out, "compiler %s is already installed", version)
+		return nil
+	}
+	if err := run.Ensure(ctx, dir, version, out, logger); err != nil {
+		return err
+	}
+	ui.Finfof(out, "installed compiler %s", version)
 	return nil
 }
 

@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"charm.land/log/v2"
+	"github.com/charmbracelet/x/ansi"
 	"github.com/npikall/gotpm/internal/cmds/compiler"
 	"github.com/npikall/gotpm/internal/cmds/run"
 	"github.com/npikall/gotpm/internal/compilers"
@@ -388,4 +389,66 @@ func TestPin_OfTheCurrentPinLeavesTheManifestAsItWas(t *testing.T) { //nolint: p
 	require.NoError(t, err)
 	assert.Equal(t, before, readFile(t, file))
 	assert.Contains(t, out, "already pinned")
+}
+
+func installNamed(t *testing.T, version string) (string, error) {
+	t.Helper()
+	var out bytes.Buffer
+	err := compiler.Install(context.Background(), version, &out, discardLogger())
+	return ansi.Strip(out.String()), err
+}
+
+func TestInstall_InstallsTheNamedVersionWithoutPinningIt(t *testing.T) { //nolint: paralleltest
+	testrepo.Isolate(t)
+	file := projectWith(t, "0.14.0", "0.14.0")
+	before := readFile(t, file)
+	srv := compilertest.Serve(t)
+	srv.Publish("0.13.1")
+
+	out, err := installNamed(t, "0.13.1")
+
+	require.NoError(t, err)
+	assert.Contains(t, out, "installed compiler 0.13.1")
+	_, err = compilerDir(t).Binary("0.13.1")
+	require.NoError(t, err)
+	assert.Equal(t, before, readFile(t, file), "install never reads or writes the project")
+}
+
+func TestInstall_WithoutAVersionInstallsTheLatestStableRelease(t *testing.T) { //nolint: paralleltest
+	testrepo.Isolate(t)
+	outside(t)
+	srv := compilertest.Serve(t)
+	srv.Publish("0.15.1")
+	srv.Publish("0.16.0-rc.1", compilertest.Prerelease())
+
+	_, err := installNamed(t, "")
+
+	require.NoError(t, err)
+	installed, err := compilerDir(t).Installed()
+	require.NoError(t, err)
+	assert.Equal(t, []string{"0.15.1"}, installed)
+}
+
+func TestInstall_SaysSoWhenTheCompilerIsAlreadyInstalled(t *testing.T) { //nolint: paralleltest
+	testrepo.Isolate(t)
+	outside(t)
+	srv := compilertest.Serve(t)
+	install(t, srv, "0.13.1")
+
+	out, err := installNamed(t, "0.13.1")
+
+	require.NoError(t, err)
+	assert.Contains(t, out, "compiler 0.13.1 is already installed")
+}
+
+func TestInstall_FailsForAnInvalidOrUnreleasedVersion(t *testing.T) { //nolint: paralleltest
+	testrepo.Isolate(t)
+	outside(t)
+	compilertest.Serve(t)
+
+	_, err := installNamed(t, "latest")
+	require.ErrorIs(t, err, compilers.ErrInvalidVersion)
+
+	_, err = installNamed(t, "0.99.0")
+	require.ErrorIs(t, err, compilers.ErrNoRelease)
 }
