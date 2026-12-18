@@ -72,6 +72,11 @@ func Package(ref string) string {
 	return AccentBold.Render(ref)
 }
 
+// Version highlights a version number, e.g. "0.13.1".
+func Version(v string) string {
+	return AccentBold.Render(v)
+}
+
 // Command renders cmd as a shell prompt, e.g. "$ rm -f thumbnail.png".
 func Command(cmd string) string {
 	return Green.Render("$") + " " + AccentBold.Render(cmd)

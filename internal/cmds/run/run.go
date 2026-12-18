@@ -161,11 +161,11 @@ func choose(ctx context.Context, dir compilers.Dir, floor, pinned string, logger
 // previous, if any, for being below the floor.
 func announcePin(out io.Writer, file string, floor compilers.Requirement, previous, version string) {
 	if previous == "" {
-		ui.Finfof(out, "pinned compiler %s in %s", version, file)
+		ui.Finfof(out, "pinned compiler %s in %s", ui.Version(version), file)
 		return
 	}
 	ui.Finfof(out, "raised the compiler pin from %s to %s in %s: %s is below %s",
-		previous, version, file, previous, floor)
+		ui.Version(previous), ui.Version(version), file, ui.Version(previous), compilers.Requirement{Version: ui.Version(floor.Version), Of: floor.Of})
 }
 
 // Ensure installs version when it is missing, showing progress only then,
@@ -182,7 +182,7 @@ func Ensure(ctx context.Context, dir compilers.Dir, version string, out io.Write
 	}
 	logger.Debug("installed compiler", "version", version, "path", dir.Path(version))
 	if result.Unverified {
-		ui.Fwarnf(out, "installed compiler %s unverified: its release publishes no digest", version)
+		ui.Fwarnf(out, "installed compiler %s unverified: its release publishes no digest", ui.Version(version))
 	}
 	return nil
 }

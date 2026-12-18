@@ -58,16 +58,16 @@ func Pin(ctx context.Context, version string, out io.Writer, logger *log.Logger)
 func movePin(project *deps.Project, version string, out io.Writer) error {
 	previous := project.CompilerPin()
 	if previous == version {
-		ui.Finfof(out, "compiler %s is already pinned in %s", version, project.File)
+		ui.Finfof(out, "compiler %s is already pinned in %s", ui.Version(version), project.File)
 		return nil
 	}
 	if err := project.SetCompilerPin(version); err != nil {
 		return err
 	}
 	if previous == "" {
-		ui.Finfof(out, "pinned compiler %s in %s", version, project.File)
+		ui.Finfof(out, "pinned compiler %s in %s", ui.Version(version), project.File)
 	} else {
-		ui.Finfof(out, "moved the compiler pin from %s to %s in %s", previous, version, project.File)
+		ui.Finfof(out, "moved the compiler pin from %s to %s in %s", ui.Version(previous), ui.Version(version), project.File)
 	}
 	return nil
 }
@@ -85,13 +85,13 @@ func Install(ctx context.Context, version string, out io.Writer, logger *log.Log
 		}
 	}
 	if _, err := dir.Binary(version); err == nil {
-		ui.Finfof(out, "compiler %s is already installed", version)
+		ui.Finfof(out, "compiler %s is already installed", ui.Version(version))
 		return nil
 	}
 	if err := run.Ensure(ctx, dir, version, out, logger); err != nil {
 		return err
 	}
-	ui.Finfof(out, "installed compiler %s", version)
+	ui.Finfof(out, "installed compiler %s", ui.Version(version))
 	return nil
 }
 
@@ -140,7 +140,7 @@ func Uninstall(version string, out io.Writer, logger *log.Logger) error {
 	if err := dir.Uninstall(version); err != nil {
 		return err
 	}
-	ui.Finfof(out, "uninstalled compiler %s", version)
+	ui.Finfof(out, "uninstalled compiler %s", ui.Version(version))
 	return nil
 }
 
