@@ -76,7 +76,7 @@ func printListings(query string, found []fonts.Listing) {
 		ui.Warnf("no font matches %q", query)
 	}
 	for _, listing := range found {
-		ui.Printf("%s (%s)\n", listing.Family, listing.License)
+		ui.Printf("%s\n", ui.Item(0, fmt.Sprintf("%s (%s)", listing.Family, listing.License)))
 	}
 }
 

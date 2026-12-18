@@ -28,6 +28,20 @@ func TestVersionHighlightsTheVersion(t *testing.T) {
 	assert.NotEqual(t, ansi.Strip(got), got, "Version must style its output")
 }
 
+func TestItemIsBulletedOnATerminal(t *testing.T) { //nolint: paralleltest
+	ui.UseTerminalStdout(t, true)
+
+	assert.Equal(t, "  • @local", ansi.Strip(ui.Item(0, "@local")))
+	assert.Equal(t, "  • cetz", ansi.Strip(ui.Item(1, "cetz")), "a heading's entries sit right under it")
+}
+
+func TestItemIsPlainWhenPiped(t *testing.T) { //nolint: paralleltest
+	ui.UseTerminalStdout(t, false)
+
+	assert.Equal(t, "@local", ui.Item(0, "@local"))
+	assert.Equal(t, "  cetz", ui.Item(1, "cetz"), "nesting stays readable")
+}
+
 func TestCommandStylesAShellPrompt(t *testing.T) {
 	t.Parallel()
 	got := ui.Command("rm -f thumbnail.png")

@@ -93,7 +93,8 @@ func list(t *testing.T) []string {
 	t.Helper()
 	var out bytes.Buffer
 	require.NoError(t, compiler.List(&out, discardLogger()))
-	return strings.Split(strings.TrimSpace(out.String()), "\n")
+	plain := strings.ReplaceAll(ansi.Strip(out.String()), "  • ", "")
+	return strings.Split(strings.TrimSpace(plain), "\n")
 }
 
 func TestList_SaysSoWhenNoCompilerIsInstalled(t *testing.T) { //nolint: paralleltest
@@ -114,7 +115,7 @@ func TestList_ShowsInstalledCompilersInVersionOrderMarkingTheNewestStable(t *tes
 	srv.Publish("0.14.0-rc.1", compilertest.Prerelease())
 	install(t, srv, "0.14.0-rc.1")
 
-	assert.Equal(t, []string{"0.9.0", "0.10.0", "0.13.1 (newest)", "0.14.0-rc.1"}, list(t))
+	assert.Equal(t, []string{"0.9.0", "0.10.0", "0.13.1  (newest)", "0.14.0-rc.1", "", "Total: 4 compilers installed"}, list(t))
 }
 
 func TestList_InsideAProjectMarksThePinnedCompiler(t *testing.T) { //nolint: paralleltest
@@ -123,7 +124,7 @@ func TestList_InsideAProjectMarksThePinnedCompiler(t *testing.T) { //nolint: par
 	install(t, srv, "0.12.0", "0.13.1")
 	project(t, "0.12.0")
 
-	assert.Equal(t, []string{"0.12.0 (pinned)", "0.13.1 (newest)"}, list(t))
+	assert.Equal(t, []string{"0.12.0  (pinned)", "0.13.1  (newest)", "", "Total: 2 compilers installed"}, list(t))
 }
 
 func TestList_ShowsAPinThatIsNotInstalled(t *testing.T) { //nolint: paralleltest
@@ -132,7 +133,7 @@ func TestList_ShowsAPinThatIsNotInstalled(t *testing.T) { //nolint: paralleltest
 	install(t, srv, "0.12.0", "0.14.0")
 	project(t, "0.13.1")
 
-	assert.Equal(t, []string{"0.12.0", "0.13.1 (pinned, not installed)", "0.14.0 (newest)"}, list(t))
+	assert.Equal(t, []string{"0.12.0", "0.13.1  (pinned, not installed)", "0.14.0  (newest)", "", "Total: 2 compilers installed"}, list(t))
 }
 
 func TestList_ShowsAPinThatIsNotInstalledWhenNothingIs(t *testing.T) { //nolint: paralleltest
@@ -143,7 +144,7 @@ func TestList_ShowsAPinThatIsNotInstalledWhenNothingIs(t *testing.T) { //nolint:
 
 	require.Len(t, lines, 2)
 	assert.Contains(t, lines[0], "no compiler installed")
-	assert.Equal(t, "0.13.1 (pinned, not installed)", lines[1])
+	assert.Equal(t, "0.13.1  (pinned, not installed)", lines[1])
 }
 
 func TestUninstall_RemovesTheCompilerAndReportsIt(t *testing.T) { //nolint: paralleltest
