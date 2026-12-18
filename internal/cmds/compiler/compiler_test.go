@@ -158,7 +158,7 @@ func TestUninstall_RemovesTheCompilerAndReportsIt(t *testing.T) { //nolint: para
 	installed, err := compilerDir(t).Installed()
 	require.NoError(t, err)
 	assert.Equal(t, []string{"0.14.0"}, installed)
-	assert.Contains(t, out.String(), "uninstalled compiler 0.13.1")
+	assert.Contains(t, ansi.Strip(out.String()), "uninstalled compiler 0.13.1")
 }
 
 func TestUninstall_FailsNamingAVersionThatIsNotInstalled(t *testing.T) { //nolint: paralleltest
@@ -206,7 +206,7 @@ func pin(t *testing.T, version string) (string, error) {
 	t.Helper()
 	var out bytes.Buffer
 	err := compiler.Pin(context.Background(), version, &out, discardLogger())
-	return out.String(), err
+	return ansi.Strip(out.String()), err
 }
 
 // installedPackage releases p and installs it into the package directory, the

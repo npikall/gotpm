@@ -20,6 +20,14 @@ func TestPackage(t *testing.T) {
 	}
 }
 
+func TestVersionHighlightsTheVersion(t *testing.T) {
+	t.Parallel()
+	got := ui.Version("0.13.1")
+
+	assert.Equal(t, "0.13.1", ansi.Strip(got))
+	assert.NotEqual(t, ansi.Strip(got), got, "Version must style its output")
+}
+
 func TestCommandStylesAShellPrompt(t *testing.T) {
 	t.Parallel()
 	got := ui.Command("rm -f thumbnail.png")
