@@ -310,8 +310,9 @@ _Avoid_: dependency command, local command
 A command that needs no project, so the directory it operates on can be named on
 the command line. `install`, `uninstall`, `list`, `check`, `publish`, `init`,
 `update`, `cache`, `config`, `self`, `font install`, `font uninstall`,
-`font search`, `run`, `compiler list` and `compiler uninstall`. `run` reads the
-project when there is one, but does not need it. These are the only commands an install dir
+`font search`, `run`, `compiler install`, `compiler list` and
+`compiler uninstall`. `run` reads the project when there is one, but does not need it.
+These are the only commands an install dir
 is offered to, and only for the forms of them that act on one package version —
 `install`'s working-tree form, not `install --remote`.
 _Avoid_: regular command, global command, non-project command

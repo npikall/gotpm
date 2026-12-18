@@ -27,7 +27,7 @@ describe. Run one outside a project and it says so. [`bump`](#bump) and
 [`list`](#list), [`check`](#check), [`publish`](#publish), [`init`](#init),
 [`update`](#update), [`cache`](#cache), [`config`](#config), [`self`](#self),
 [`font install`, `font uninstall` and `font search`](#font), [`run`](#run),
-[`compiler list` and `compiler uninstall`](#compiler) — need no project; `run`
+[`compiler install`, `compiler list` and `compiler uninstall`](#compiler) — need no project; `run`
 reads it when there is one. `install` and `uninstall` act on a single package version,
 which is why they are the only two that accept `--install-dir`: that flag names
 a directory to receive one package's files directly, and a dependency graph does
@@ -122,7 +122,8 @@ downloads it and gotpm does not interfere.
 
 ## `compiler`
 
-Move the project's compiler pin, and see and delete the compilers `run` runs.
+Move the project's compiler pin, and install, see and delete the compilers `run`
+runs.
 
 ```console
 --8<-- "docs/includes/cli/compiler.txt"
@@ -131,6 +132,7 @@ Move the project's compiler pin, and see and delete the compilers `run` runs.
 | Command | Kind | Does |
 | --- | --- | --- |
 | `compiler pin [version]` | project | Writes the compiler pin into `typst.toml` and installs that compiler; without a version, the latest stable release |
+| `compiler install [version]` | standalone | Installs a compiler without pinning it; without a version, the latest stable release |
 | `compiler list` | standalone | Lists the installed compilers, marking the newest stable one and the project's compiler pin |
 | `compiler uninstall <version>` | standalone | Deletes an installed compiler, pinned by some project or not |
 

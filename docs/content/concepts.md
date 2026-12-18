@@ -266,7 +266,7 @@ project too, but change no dependency.)
 
 **Standalone commands** — `install`, `uninstall`, `list`, `check`, `publish`,
 `init`, `update`, `cache`, `config`, `self`, `font install`, `font uninstall`,
-`font search`, `run`, `compiler list`, `compiler uninstall` — need no project,
+`font search`, `run`, `compiler install`, `compiler list`, `compiler uninstall` — need no project,
 so the directory they operate on can be named on the command line. `run` reads
 the project when there is one, to find its compiler pin.
 
