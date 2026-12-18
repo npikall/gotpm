@@ -219,3 +219,19 @@ func TestAdd_RecordsDigestsForAFamilyAlreadyInstalled(t *testing.T) { //nolint: 
 	pin, _ := lockOf(t, project).GetFont("Lato")
 	assert.NotEmpty(t, pin.Files[0].SHA256, "an up-to-date family must not leave the pin unverifiable")
 }
+
+func TestAdd_DeclaresTheNameTheFamilyGivesItself(t *testing.T) { //nolint: paralleltest
+	testrepo.Isolate(t)
+	project := testrepo.Project(t, "doc")
+	srv := fonttest.Serve(t)
+	srv.PublishContents("ofl", "firacode", map[string]string{
+		"METADATA.pb":  "name: \"Fira Code\"\nfonts {\n  name: \"Nested\"\n  filename: \"FiraCode.ttf\"\n}\n",
+		"FiraCode.ttf": "regular",
+	})
+	require.NoError(t, add(t, "firacode"))
+	require.NoError(t, add(t, "FIRA CODE"))
+
+	assert.Equal(t, []string{"Fira Code"}, declaredFonts(t, project))
+	require.Len(t, lockOf(t, project).Fonts, 1)
+	assert.Equal(t, "Fira Code", lockOf(t, project).Fonts[0].Family)
+}

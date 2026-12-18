@@ -77,7 +77,6 @@ func (s *Server) PublishContents(license, key string, files map[string]string) s
 	sha := fmt.Sprintf("%040x", s.serial)
 	contents := make(map[string]string, len(files)+1)
 	var metadata strings.Builder
-	fmt.Fprintf(&metadata, "name: %q\n", key)
 	names := make([]string, 0, len(files))
 	for name := range files {
 		names = append(names, name)
@@ -87,7 +86,9 @@ func (s *Server) PublishContents(license, key string, files map[string]string) s
 		contents[name] = files[name]
 		fmt.Fprintf(&metadata, "fonts {\n  filename: %q\n}\n", name)
 	}
-	contents["METADATA.pb"] = metadata.String()
+	if _, given := contents["METADATA.pb"]; !given {
+		contents["METADATA.pb"] = metadata.String()
+	}
 	path := license + "/" + key
 	s.commits[path] = append(s.commits[path], commit{sha: sha, files: contents})
 	return sha
