@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 #
 # Benchmarks gotpm against utpm on a handful of representative commands using
-# hyperfine, and injects a summary table into README.md between the
+# hyperfine, and injects a summary table into
+# docs/content/comparison.md between the
 # <!-- BENCH:RESULTS:START --> / <!-- BENCH:RESULTS:END --> markers.
 #
 # Requirements: hyperfine, jq, git, gotpm, utpm all on $PATH (override with
@@ -16,7 +17,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 FIXTURES_DIR="$SCRIPT_DIR/bench-fixtures"
 LIB="$SCRIPT_DIR/bench-lib.sh"
-README="$REPO_ROOT/README.md"
+COMPARISON="$REPO_ROOT/docs/content/comparison.md"
 RESULTS_DIR="$REPO_ROOT/scripts/bench-results"
 
 GOTPM_BIN="${GOTPM_BIN:-gotpm}"
@@ -152,7 +153,7 @@ build_summary() {
 	echo "Summary written to $RESULTS_DIR/summary.md"
 	cat "$RESULTS_DIR/summary.md"
 
-	inject_readme "$RESULTS_DIR/summary.md"
+	inject_results "$RESULTS_DIR/summary.md"
 }
 
 summarize_row() {
@@ -171,13 +172,13 @@ summarize_row() {
 	echo "| $label | $(fmt_time "$mean_g") | $(fmt_time "$mean_u") | $result |"
 }
 
-inject_readme() {
+inject_results() {
 	local summary_file=$1
 	local start="<!-- BENCH:RESULTS:START -->"
 	local end="<!-- BENCH:RESULTS:END -->"
 
-	grep -qF "$start" "$README" || die "README.md is missing the $start marker"
-	grep -qF "$end" "$README" || die "README.md is missing the $end marker"
+	grep -qF "$start" "$COMPARISON" || die "comparison.md is missing the $start marker"
+	grep -qF "$end" "$COMPARISON" || die "comparison.md is missing the $end marker"
 
 	local tmp
 	tmp="$(mktemp)"
@@ -186,10 +187,10 @@ inject_readme() {
 		$0 == start { print; while ((getline line < summary) > 0) print line; in_block = 1; next }
 		$0 == end { in_block = 0 }
 		!in_block { print }
-	' "$README" >"$tmp"
-	mv "$tmp" "$README"
+	' "$COMPARISON" >"$tmp"
+	mv "$tmp" "$COMPARISON"
 
-	echo "README.md updated between $start and $end"
+	echo "comparison.md updated between $start and $end"
 }
 
 main "$@"
