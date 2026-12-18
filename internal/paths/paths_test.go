@@ -372,3 +372,38 @@ func TestGotpmFontsDirFailsWithoutADataDirectory(t *testing.T) {
 	_, err := paths.GotpmFontsDir()
 	require.Error(t, err)
 }
+
+func TestGotpmCompilersDir(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("XDG_DATA_HOME", filepath.Join(home, "data"))
+	t.Setenv("APPDATA", filepath.Join(home, "appdata"))
+
+	data, err := paths.GotpmDataDir()
+	require.NoError(t, err)
+	compilers, err := paths.GotpmCompilersDir()
+	require.NoError(t, err)
+	assert.Equal(t, filepath.Join(data, "compilers"), compilers)
+}
+
+func TestGotpmCompilersDirFailsWithoutADataDirectory(t *testing.T) {
+	t.Setenv("HOME", "")
+	t.Setenv("XDG_DATA_HOME", "")
+	t.Setenv("APPDATA", "")
+
+	_, err := paths.GotpmCompilersDir()
+	require.Error(t, err)
+}
+
+func TestGotpmConfigDir(t *testing.T) {
+	home := t.TempDir()
+	t.Setenv("HOME", home)
+	t.Setenv("XDG_CONFIG_HOME", filepath.Join(home, "config"))
+	t.Setenv("APPDATA", filepath.Join(home, "appdata"))
+
+	config, err := paths.ConfigDir()
+	require.NoError(t, err)
+	got, err := paths.GotpmConfigDir()
+	require.NoError(t, err)
+	assert.Equal(t, filepath.Join(config, "gotpm"), got)
+}
