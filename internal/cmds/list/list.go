@@ -77,9 +77,6 @@ func renderPackage(p store.Package) {
 		}
 	}
 
-	_, _ = lipgloss.Printf("  %s %s%s\n",
-		ui.Normal.Render(p.Name),
-		strings.Join(parts, ui.Muted.Render(", ")),
-		ui.Muted.Render(truncated),
-	)
+	line := ui.Normal.Render(p.Name) + " " + strings.Join(parts, ui.Muted.Render(", ")) + ui.Muted.Render(truncated)
+	_, _ = lipgloss.Println(ui.Item(1, line))
 }

@@ -4,14 +4,18 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 
 	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/colorprofile"
+	"golang.org/x/term"
 )
 
 // stdout is where the printers write: lipgloss's color-downsampling stdout,
 // paused around any spinner showing.
 var stdout = Pausing(lipgloss.Writer)
+
+var stdoutIsTerminal = term.IsTerminal(int(os.Stdout.Fd()))
 
 // Stderr returns stderr, downsampling colors to what it supports and paused
 // around any spinner showing.
@@ -75,6 +79,17 @@ func Package(ref string) string {
 // Version highlights a version number, e.g. "0.13.1".
 func Version(v string) string {
 	return AccentBold.Render(v)
+}
+
+// Item renders text as an entry of a list, nested depth levels below a
+// heading or none. On a terminal it hangs on an indented bullet; piped output
+// stays plain for scripts.
+func Item(depth int, text string) string {
+	nesting := strings.Repeat("  ", depth)
+	if !stdoutIsTerminal {
+		return nesting + text
+	}
+	return strings.Repeat("  ", max(depth, 1)) + Blue.Render("•") + " " + text
 }
 
 // Command renders cmd as a shell prompt, e.g. "$ rm -f thumbnail.png".

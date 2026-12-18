@@ -159,9 +159,11 @@ checkout, run `gotpm sync` first.
 
 ```console
 $ gotpm compiler list
-0.12.0
-0.13.1 (pinned)
-0.14.0 (newest)
+  • 0.12.0
+  • 0.13.1  (pinned)
+  • 0.14.0  (newest)
+
+Total: 3 compilers installed
 ```
 
 The newest stable compiler is marked, and so, inside a project, is the compiler

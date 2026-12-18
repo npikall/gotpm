@@ -124,7 +124,11 @@ func List(out io.Writer, logger *log.Logger) error {
 	}
 	newest := compilers.NewestStable(installed)
 	for _, version := range withPin(installed, pinned) {
-		_, _ = fmt.Fprintln(out, version+marks(version, newest, pinned, slices.Contains(installed, version)))
+		_, _ = fmt.Fprintln(out, ui.Item(0, version+marks(version, newest, pinned, slices.Contains(installed, version))))
+	}
+	if len(installed) > 0 {
+		footer := fmt.Sprintf("Total: %d compilers installed", len(installed))
+		_, _ = fmt.Fprintf(out, "\n%s\n", ui.Muted.Render(footer))
 	}
 	return nil
 }
@@ -172,16 +176,16 @@ func withPin(installed []string, pinned string) []string {
 func marks(version, newest, pinned string, installed bool) string {
 	var notes []string
 	if version == newest {
-		notes = append(notes, "newest")
+		notes = append(notes, ui.Green.Render("newest"))
 	}
 	if version == pinned {
-		notes = append(notes, "pinned")
+		notes = append(notes, ui.AccentBold.Render("pinned"))
 	}
 	if !installed {
-		notes = append(notes, "not installed")
+		notes = append(notes, ui.YellowBold.Render("not installed"))
 	}
 	if len(notes) == 0 {
 		return ""
 	}
-	return " (" + strings.Join(notes, ", ") + ")"
+	return "  " + ui.Muted.Render("(") + strings.Join(notes, ui.Muted.Render(", ")) + ui.Muted.Render(")")
 }
