@@ -3,7 +3,7 @@ site_description = "A Cli Tool to manage Typst Packages"
 site_author = "Nikolas Pikall"
 site_name = "GoTPM"
 copyright = """
-Copyright &copy; 2025 Nikolas Pikall
+Copyright &copy; 2026-2027 Nikolas Pikall
 """
 repo_url = "https://github.com/npikall/gotpm"
 repo_name = "npikall/gotpm"
