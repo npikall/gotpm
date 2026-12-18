@@ -89,15 +89,14 @@ func Add(ctx context.Context, name string, opts *Options, logger *log.Logger) er
 		return err
 	}
 	logger.Debug("adding font to project", "dir", project.Dir, "family", name)
-	family := declaredAs(project.Fonts(), name)
-	result, err := fetch(ctx, dir, family, opts, logger)
+	result, err := fetch(ctx, dir, declaredAs(project.Fonts(), name), opts, logger)
 	if err != nil {
 		return err
 	}
-	if err := record(project, family, result.Pin); err != nil {
+	if err := record(project, result.Pin); err != nil {
 		return err
 	}
-	ui.Infof("added font %q at %s", family, result.Pin.Hash)
+	ui.Infof("added font %q at %s", result.Pin.Family, result.Pin.Hash)
 	ui.Notes(result.Notes(dir))
 	return nil
 }
@@ -151,11 +150,11 @@ func open() (*deps.Project, fonts.Dir, error) {
 }
 
 // record pins font in the lock, then declares it in the manifest.
-func record(project *deps.Project, family string, font lockfile.Font) error {
+func record(project *deps.Project, font lockfile.Font) error {
 	if err := pin(project, font); err != nil {
 		return err
 	}
-	return declare(project, family)
+	return declare(project, font.Family)
 }
 
 // fetch resolves the newest commit of a family and installs it.
@@ -173,7 +172,8 @@ func fetch(ctx context.Context, dir fonts.Dir, name string, opts *Options, logge
 }
 
 // declaredAs is the spelling a family is declared under already, or name when
-// the project does not declare it yet.
+// the project does not declare it yet. It stands in for a family whose source
+// gives it no name.
 func declaredAs(declared []string, name string) string {
 	for _, family := range declared {
 		if fonts.Key(family) == fonts.Key(name) {
@@ -192,12 +192,19 @@ func pin(project *deps.Project, font lockfile.Font) error {
 	return project.SaveLock(lock)
 }
 
+// declare lists family in the manifest, taking the place of any other spelling
+// of it.
 func declare(project *deps.Project, family string) error {
-	declared := project.Fonts()
-	if slices.Contains(declared, family) {
+	declared := slices.Clone(project.Fonts())
+	i := slices.IndexFunc(declared, func(f string) bool { return fonts.Key(f) == fonts.Key(family) })
+	if i < 0 {
+		return project.SetFonts(append(declared, family))
+	}
+	if declared[i] == family {
 		return nil
 	}
-	return project.SetFonts(append(slices.Clone(declared), family))
+	declared[i] = family
+	return project.SetFonts(declared)
 }
 
 // pruneFonts drops the pins nothing reaches any more, and reports whether

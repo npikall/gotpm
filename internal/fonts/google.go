@@ -43,6 +43,10 @@ var licenses = []string{"ofl", "apache", "ufl"}
 // protobuf in text format: `filename: "Roboto[wdth,wght].ttf"`.
 var filenamePattern = regexp.MustCompile(`(?m)^\s*filename:\s*"([^"]+)"`)
 
+// namePattern matches the family name of a METADATA.pb. It is anchored to the
+// line start because the indented names belong to single fonts.
+var namePattern = regexp.MustCompile(`(?m)^name:\s*"([^"]+)"`)
+
 var errNotFound = errors.New("not found")
 
 // Google is the Google Fonts repository on GitHub.
@@ -60,7 +64,8 @@ func (Google) Name() string { return GoogleSource }
 
 // Resolve finds the license directory holding the family, pins the newest
 // commit that touched it, and lists the font files that commit's METADATA.pb
-// names.
+// names. The pin carries the name the family gives itself, the one Typst knows
+// it by, whatever spelling was asked for.
 func (g Google) Resolve(ctx context.Context, family string) (lockfile.Font, error) {
 	key, err := validKey(family)
 	if err != nil {
@@ -71,11 +76,15 @@ func (g Google) Resolve(ctx context.Context, family string) (lockfile.Font, erro
 		return lockfile.Font{}, err
 	}
 	dir := license + "/" + key
-	hash, files, err := g.newest(ctx, dir)
+	hash, metadata, err := g.newest(ctx, dir)
 	if err != nil {
 		return lockfile.Font{}, fmt.Errorf("%q: %w", family, err)
 	}
-	return lockfile.Font{Family: family, Source: GoogleSource, URL: googleRepo + "//" + dir, Hash: hash, Files: files}, nil
+	files, err := fontFiles(metadata)
+	if err != nil {
+		return lockfile.Font{}, fmt.Errorf("%q: %w", family, err)
+	}
+	return lockfile.Font{Family: familyName(metadata, family), Source: GoogleSource, URL: googleRepo + "//" + dir, Hash: hash, Files: files}, nil
 }
 
 // Download fetches one file of a pinned family at its pinned commit.
@@ -105,19 +114,14 @@ func (g Google) Families(ctx context.Context) ([]Listing, error) {
 	return out, nil
 }
 
-// newest is the newest commit touching dir, and the font files its
-// METADATA.pb names.
-func (g Google) newest(ctx context.Context, dir string) (string, []lockfile.FontFile, error) {
+// newest is the newest commit touching dir, and its METADATA.pb.
+func (g Google) newest(ctx context.Context, dir string) (string, []byte, error) {
 	hash, err := g.latestCommit(ctx, dir)
 	if err != nil {
 		return "", nil, err
 	}
 	metadata, err := g.raw(ctx, hash, dir, metadataFile)
-	if err != nil {
-		return "", nil, err
-	}
-	files, err := fontFiles(metadata)
-	return hash, files, err
+	return hash, metadata, err
 }
 
 func (g Google) familiesUnder(ctx context.Context, license treeEntry) ([]Listing, error) {
@@ -221,6 +225,17 @@ func googleDir(pinURL string) (string, error) {
 		return "", fmt.Errorf("%w: %q is not a family of %s", ErrInvalidFileRef, pinURL, googleRepo)
 	}
 	return dir, nil
+}
+
+// familyName is the name a METADATA.pb gives its family, or asked when it gives
+// none. A name with another key is ignored, since the key is the directory the
+// family is installed in.
+func familyName(metadata []byte, asked string) string {
+	match := namePattern.FindSubmatch(metadata)
+	if match == nil || Key(string(match[1])) != Key(asked) {
+		return asked
+	}
+	return string(match[1])
 }
 
 // fontFiles lists the font files a METADATA.pb names, sorted. Each must be a
