@@ -71,3 +71,9 @@ func TestConfirm_ReportsAnUnreadableStdin(t *testing.T) { //nolint: paralleltest
 
 	require.Error(t, err)
 }
+
+func TestIsTerminal_IsFalseForARedirectedStdin(t *testing.T) { //nolint: paralleltest
+	answer(t, "yes\n")
+
+	assert.False(t, ui.IsTerminal())
+}

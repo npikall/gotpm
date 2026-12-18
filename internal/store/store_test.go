@@ -283,3 +283,15 @@ func TestOpenPackageDirHonoursTypstPackagePath(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, "/typst/packages", s.Root())
 }
+
+func TestHasPackage(t *testing.T) {
+	t.Parallel()
+	s := store.At(t.TempDir())
+	r := ref(t)
+
+	assert.False(t, s.HasPackage("local", "my-pkg"), "nothing is installed yet")
+
+	require.NoError(t, s.Install(r, sourcePackage(t, "x")))
+	assert.True(t, s.HasPackage("local", "my-pkg"))
+	assert.False(t, s.HasPackage("local", "other-pkg"))
+}

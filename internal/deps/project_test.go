@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"github.com/npikall/gotpm/internal/deps"
+	"github.com/npikall/gotpm/internal/lockfile"
 	"github.com/npikall/gotpm/internal/manifest"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -108,4 +109,68 @@ func TestSetFonts_ReportsAMissingManifest(t *testing.T) {
 
 	require.Error(t, project.SetFonts([]string{"Lato"}))
 	assert.Empty(t, project.Fonts())
+}
+
+func openProject(t *testing.T) *deps.Project {
+	t.Helper()
+	root := t.TempDir()
+	require.NoError(t, os.WriteFile(filepath.Join(root, manifest.FileName), []byte(projectManifest), 0o600))
+	project, err := deps.OpenProjectAt(root)
+	require.NoError(t, err)
+	return project
+}
+
+func TestCompilerRequirement(t *testing.T) {
+	t.Parallel()
+	project := openProject(t)
+	assert.Empty(t, project.CompilerRequirement())
+
+	project.Manifest.Package.Compiler = "0.13.0"
+
+	assert.Equal(t, "0.13.0", project.CompilerRequirement())
+}
+
+func TestSetCompilerPin_WritesTheManifestAndTheLoadedCopy(t *testing.T) {
+	t.Parallel()
+	project := openProject(t)
+	assert.Empty(t, project.CompilerPin())
+
+	require.NoError(t, project.SetCompilerPin("0.13.1"))
+
+	assert.Equal(t, "0.13.1", project.CompilerPin())
+	reopened, err := deps.OpenProjectAt(project.Dir)
+	require.NoError(t, err)
+	assert.Equal(t, "0.13.1", reopened.CompilerPin())
+}
+
+func TestSetCompilerPin_ReportsAMissingManifest(t *testing.T) {
+	t.Parallel()
+	project := &deps.Project{File: filepath.Join(t.TempDir(), manifest.FileName), Manifest: &manifest.Manifest{}}
+
+	require.Error(t, project.SetCompilerPin("0.13.1"))
+	assert.Empty(t, project.CompilerPin())
+}
+
+func TestLock_ReadsAsEmptyBeforeTheFirstSave(t *testing.T) {
+	t.Parallel()
+	project := openProject(t)
+
+	lock, err := project.Lock()
+
+	require.NoError(t, err)
+	assert.Empty(t, lock.Packages)
+}
+
+func TestSaveLock_RoundTrips(t *testing.T) {
+	t.Parallel()
+	project := openProject(t)
+	lock := lockfile.New()
+	lock.Packages = append(lock.Packages, lockfile.Entry{Import: "@local/cetz:0.1.0", Hash: "abc"})
+
+	require.NoError(t, project.SaveLock(lock))
+
+	got, err := project.Lock()
+	require.NoError(t, err)
+	require.Len(t, got.Packages, 1)
+	assert.Equal(t, "@local/cetz:0.1.0", got.Packages[0].Import)
 }

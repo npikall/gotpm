@@ -56,3 +56,19 @@ func TestNotesPrintsWhatIsThere(t *testing.T) {
 	ui.Notes("replaced", "")
 	ui.Notes("", "drifted")
 }
+
+func TestStdoutAndStderrReturnWriters(t *testing.T) {
+	t.Parallel()
+	assert.NotNil(t, ui.Stdout())
+	assert.NotNil(t, ui.Stderr())
+	_, err := ui.Stderr().Write(nil)
+	require.NoError(t, err)
+}
+
+func TestPrintersWriteWithoutPanicking(t *testing.T) {
+	t.Parallel()
+	ui.Print("plain")
+	ui.Printf("%s\n", "formatted")
+	ui.Missingf("%s", "thing")
+	ui.Error(errBoom)
+}
