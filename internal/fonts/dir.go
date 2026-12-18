@@ -313,7 +313,7 @@ func (d Dir) newStaging(family string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("could not create staging directory: %w", err)
 	}
-	if err := os.Chmod(staging, paths.DirPerm); err != nil {
+	if err := os.Chmod(staging, paths.DirPerm); err != nil { //nolint: gosec // a directory needs its execute bit
 		return staging, fmt.Errorf("could not set permissions on %q: %w", staging, err)
 	}
 	return staging, nil

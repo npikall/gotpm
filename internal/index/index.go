@@ -124,7 +124,7 @@ func newer(candidate, current string) bool {
 // LatestOnGitHub looks a package up through the GitHub API, for packages the
 // index does not know about or when the index is unavailable.
 func LatestOnGitHub(ctx context.Context, pkgName string) (string, error) {
-	apiURL, err := url.JoinPath(packageEndpoint, pkgName)
+	apiURL, err := url.JoinPath(packageEndpoint, url.PathEscape(pkgName))
 	if err != nil {
 		return "", fmt.Errorf("could not create url for %q: %w", pkgName, err)
 	}
