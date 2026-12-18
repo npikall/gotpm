@@ -133,3 +133,12 @@ func initFlagsCmd() *cobra.Command {
 	addInitFlags(cmd)
 	return cmd
 }
+
+func TestListCommandsAnswerToLs(t *testing.T) {
+	t.Parallel()
+	for _, path := range [][]string{{"ls"}, {"compiler", "ls"}} {
+		cmd, _, err := rootCmd.Find(path)
+		require.NoError(t, err)
+		require.Equal(t, "list", cmd.Name())
+	}
+}

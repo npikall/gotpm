@@ -7,9 +7,10 @@ import (
 
 // listCmd represents the list command
 var listCmd = &cobra.Command{
-	Use:   "list",
-	Short: "List all locally installed Packages",
-	Long:  "List all locally installed Packages",
+	Use:     "list",
+	Aliases: []string{"ls"},
+	Short:   "List all locally installed Packages",
+	Long:    "List all locally installed Packages",
 	Example: `# list all available Packages
 gotpm list`,
 	Args: cobra.NoArgs,
