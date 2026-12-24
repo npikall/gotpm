@@ -78,9 +78,9 @@ building the site:
 task docs:cli
 ```
 
-Prose follows the vocabulary in [`CONTEXT.md`](https://github.com/npikall/gotpm/blob/main/CONTEXT.md) - it is the glossary
+Prose follows the vocabulary in [`CONTEXT.md`](https://github.com/npikall/gotpm/blob/master/CONTEXT.md) - it is the glossary
 the docs and the CLI strings are both written against. The decision records in
-[`docs/adr/`](https://github.com/npikall/gotpm/tree/main/docs/adr) explain why the
+[`docs/adr/`](https://github.com/npikall/gotpm/tree/master/docs/adr) explain why the
 non-obvious parts are the way they are; they are for people working on gotpm and
 are deliberately not published to the site, so they sit outside `docs/content/`.
 
