@@ -85,7 +85,7 @@ it:
 $ gotpm publish --local
 info: committed "release: mypkg 0.1.0" on branch mypkg-0.1.0
 info: push it when you are ready:
-git -C /home/you/.local/share/gotpm/forks/github.com/you/packages push origin mypkg-0.1.0
+cd /home/you/.local/share/gotpm/forks/github.com/you/packages && git push
 ```
 
 Useful the first time, when you want to see exactly what landed in the fork
@@ -146,6 +146,65 @@ which outranks them, or it never reaches the submission:
 # .typstignore
 !thumbnail.png
 ```
+
+## From GitHub Actions
+
+The gotpm repository ships two actions. `npikall/gotpm` installs gotpm and puts
+it on the `PATH`. `npikall/gotpm/publish` runs `gotpm publish` against your
+fork. This workflow publishes on every version tag:
+
+```yaml title=".github/workflows/publish.yml"
+name: Publish
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: npikall/gotpm@vX.Y.Z
+      - uses: npikall/gotpm/publish@vX.Y.Z
+        with:
+          token: ${{ secrets.TYPST_PACKAGES_TOKEN }}
+```
+
+Replace `vX.Y.Z` with a gotpm release that contains the actions. They are newer
+than `v0.8.1`.
+
+The `token` must be able to push to your fork, for example a fine-grained
+personal access token with "Contents: read and write" on it. The workflow's own
+`GITHUB_TOKEN` cannot push to another repository. The action does not open the
+pull request. It writes a link that does into the job summary.
+
+[Hooks](#generated-files) run here too, so install the programs they call, such
+as `typst`, in an earlier step.
+
+### Inputs of `npikall/gotpm`
+
+| Input | Default | Meaning |
+| --- | --- | --- |
+| `version` | `latest` | The gotpm release to install. Pin it for reproducible runs. |
+
+Its outputs are `version`, the release it installed, and `path`, the path of the
+binary.
+
+### Inputs of `npikall/gotpm/publish`
+
+| Input | Default | Meaning |
+| --- | --- | --- |
+| `token` | none | A token that can push to the fork. Not needed with `local`. |
+| `fork` | `<repository owner>/packages` | The fork, as `owner/repo` or a full URL. |
+| `message` | chosen by gotpm | The commit message in the fork. |
+| `local` | `false` | Commit to the fork clone, do not push. Always on under [act](https://github.com/nektos/act). |
+| `no-hooks` | `false` | Skip the publish hooks. |
+| `working-directory` | `.` | The directory that holds `typst.toml`. |
+| `git-user-name` | author of the built commit | The author of the commit in the fork. |
+| `git-user-email` | email of that author | The author's email. |
+
+Its outputs are `name`, `version`, `branch` and `pull-request-url`. The last one
+is empty when nothing was pushed.
 
 ## A release checklist
 

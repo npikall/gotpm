@@ -210,8 +210,7 @@ instead of being quietly repaired, which is usually a change somebody forgot to
 commit:
 
 ```yaml
-- name: Install gotpm
-  run: curl -sSfL https://github.com/npikall/gotpm/releases/latest/download/install.sh | sh
+- uses: npikall/gotpm@vX.Y.Z # a release newer than v0.8.1
 
 - name: Install dependencies
   run: gotpm sync --frozen

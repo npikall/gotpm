@@ -10,6 +10,11 @@ toolchain needed unless you build it yourself.
 
 --8<-- "README.md:installation"
 
+## GitHub Actions
+
+In a workflow, use the `npikall/gotpm` action instead of an install script. See
+[Publishing from GitHub Actions](guides/publishing.md#from-github-actions).
+
 ## Verifying a release
 
 Every release's `checksums.txt` is signed keylessly with
