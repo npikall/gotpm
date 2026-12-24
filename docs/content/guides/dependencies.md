@@ -210,7 +210,7 @@ instead of being quietly repaired, which is usually a change somebody forgot to
 commit:
 
 ```yaml
-- uses: npikall/gotpm@vX.Y.Z # a release newer than v0.8.1
+- uses: npikall/gotpm@v0.9.0
 
 - name: Install dependencies
   run: gotpm sync --frozen

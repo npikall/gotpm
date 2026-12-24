@@ -60,6 +60,24 @@ info:   @gotpm/oxifmt:0.2.1 (via @gotpm/cetz:0.3.1)
 
     [:octicons-arrow-right-24: Authoring a package](guides/authoring.md)
 
+- :lucide-play: **Run the right compiler**
+
+    ---
+
+    `gotpm run` stands in for `typst` and uses the compiler version the project
+    pins, installing it when it is missing.
+
+    [:octicons-arrow-right-24: Running the compiler](guides/compilers.md)
+
+- :lucide-type: **Pin your fonts**
+
+    ---
+
+    Install font families from Google Fonts and pin them in the lock, so every
+    machine uses the same files.
+
+    [:octicons-arrow-right-24: Fonts](reference.md#font)
+
 </div>
 
 ## What it is for
@@ -80,6 +98,10 @@ gotpm adds the missing layer. `gotpm add <repository>` records the dependency in
 checkout runs `gotpm sync` and gets byte-identical packages — including the
 dependencies of your dependencies.
 
+The document also depends on its compiler and its fonts. `gotpm run compile
+main.typ` compiles with the pinned compiler, and `gotpm font add` pins a font
+family next to your packages. `gotpm init --doc` starts such a project.
+
 ### The package author
 
 You are writing the package itself. You need it importable while you work on it,
@@ -97,10 +119,11 @@ request.
 | | |
 | --- | --- |
 | **Reproducible by default** | `gotpm.lock` pins a commit hash, not a tag. A tag moved upstream cannot silently change your document. |
+| **Same compiler everywhere** | The compiler pin in `typst.toml` decides which Typst release `gotpm run` uses, whatever is on your `$PATH`. |
 | **Transitive dependencies work** | A dependency's own lock is read to resolve what *it* needs — there is no registry in between, and none is required. |
 | **Nothing to install first** | A single static binary. Only `gotpm publish` needs a system `git`; everything else, remote clones included, is pure Go. |
 | **It shares nicely** | The package directory belongs to Typst, not to gotpm. Packages you installed by hand are left alone, and gotpm refuses to overwrite what it did not install. |
-| **CI-shaped** | `gotpm sync --frozen` fails on a lock that disagrees with the manifest instead of quietly repairing it. |
+| **CI-shaped** | `gotpm sync --frozen` fails on a lock that disagrees with the manifest instead of quietly repairing it. [GitHub Actions](guides/publishing.md#from-github-actions) install gotpm and publish your package. |
 
 [Compare it with the alternatives](comparison.md) if you are already using
 `utpm` or `typship`.

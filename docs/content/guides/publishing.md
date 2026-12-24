@@ -164,14 +164,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: npikall/gotpm@vX.Y.Z
-      - uses: npikall/gotpm/publish@vX.Y.Z
+      - uses: npikall/gotpm@v0.9.0
+      - uses: npikall/gotpm/publish@v0.9.0
         with:
           token: ${{ secrets.TYPST_PACKAGES_TOKEN }}
 ```
 
-Replace `vX.Y.Z` with a gotpm release that contains the actions. They are newer
-than `v0.8.1`.
+The actions are available from `v0.9.0`.
 
 The `token` must be able to push to your fork, for example a fine-grained
 personal access token with "Contents: read and write" on it. The workflow's own
