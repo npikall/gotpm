@@ -13,23 +13,25 @@ workflow: developing and publishing local Typst packages.
 [typship](https://crates.io/crates/typship) is included for completeness — its
 GitHub repository has been deleted and it hasn't been updated since May 2025,
 but the crate is still live on crates.io. Feature comparison, accurate as of
-October 2026:
+December 2026:
 
-| Feature                                | gotpm                                     | utpm `v0.3.0`                    | typship `v0.4.2`             |
+| Feature                                | gotpm                                     | utpm `v0.4.1`                    | typship `v0.4.2`             |
 | -------------------------------------- | ----------------------------------------- | -------------------------------- | -------------------------------- |
 | Language                               | Go                                        | Rust                             | Rust                             |
 | Scaffold a package                     | ✅ `gotpm init`                           | ✅ `utpm prj init`               | ✅ `typship init`                |
 | Local install                          | ✅ `gotpm install`                        | ✅ `utpm prj link`               | ✅ `typship install <namespace>` |
 | Remote install                   | ✅ `gotpm install -r`                     | ✅ `utpm pkg install`            | ✅ `typship download <repo>`     |
 | Editable install (symlink)             | ✅ `gotpm install -e`                     | ✅ `utpm prj link --no-copy`     | ✅ `typship dev`                 |
-| Publish to Typst Universe              | ✅ `gotpm publish`                        | 🚧 planned  | ✅ `typship publish`             |
+| Publish to Typst Universe              | ✅ `gotpm publish`                        | ✅ `utpm prj publish` | ✅ `typship publish`             |
 | Uninstall                              | ✅ `gotpm uninstall`                      | ✅ `utpm pkg unlink`             | ❌                               |
 | List packages                          | ✅ `gotpm list`                           | ✅ `utpm pkg list`               | ❌                               |
 | Version bump                           | ✅ `gotpm bump`                           | ✅ `utpm prj bump`               | ❌                               |
 | Update deps to latest version          | ✅ `gotpm update`                     | ✅ `utpm prj sync`          | ❌                               |
-| Remote install from a subdirectory     | ✅ `gotpm install -r <repo>//<path>` | ❌                               | ❌                               |
+| Remote install from a subdirectory     | ✅ `gotpm install -r <repo>//<path>` | ✅ `utpm pkg install --subdir`   | ❌                               |
 | Dependencies pinned in a lock file | ✅ `gotpm add` / `sync` / `remove`   | ❌                               | ❌                               |
 | Fonts (install, pin per project)       | ✅ `gotpm font`                      | ❌                               | ❌                               |
+| Run a pinned Typst compiler            | ✅ `gotpm run` / `compiler`               | ❌                               | ❌                               |
+| GitHub Actions                         | ✅ setup and publish                      | ✅ setup (`Thumuss/setup-utpm`)  | ❌                               |
 | Check that imports resolve             | ✅ `gotpm check`                          | ❌                               | ❌                          |
 | Self-update                            | ✅ `gotpm self update`                    | ❌                               | ❌                               |
 | Running Pre-, Post-Publish Hooks| ✅ defined in `typst.toml`                     | ❌                               | ❌                               |

@@ -23,15 +23,16 @@ to the exact `release.yml` GitHub Actions run that built it. Checking a
 downloaded binary takes two steps: verify the signature on `checksums.txt`, then
 verify the binary against the checksum it lists.
 
-!!! note "cosign v2 or newer" `--certificate-identity-regexp` and
-`--certificate-oidc-issuer` do not exist in cosign v1, which fails with
-`unknown flag`. Check with `cosign version`.
+!!! note "cosign v2 or newer"
+
+    `--certificate-identity-regexp` and `--certificate-oidc-issuer` do not exist
+    in cosign v1, which fails with `unknown flag`. Check with `cosign version`.
 
 Pick the release and the binary for your platform, then download the binary, the
 checksums and their signature bundle into one directory:
 
 ```bash
-VERSION=v0.7.0
+VERSION=v0.9.0
 BINARY=gotpm_${VERSION}_darwin_arm64
 BASE=https://github.com/npikall/gotpm/releases/download/$VERSION
 curl -sSfLO "$BASE/$BINARY"
