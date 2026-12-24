@@ -68,7 +68,7 @@ github.com/charmbracelet/ultraviolet
 github.com/charmbracelet/x/ansi
 github.com/charmbracelet/x/ansi/kitty
 github.com/charmbracelet/x/ansi/parser
-# github.com/charmbracelet/x/exp/charmtone v0.1.0
+# github.com/charmbracelet/x/exp/charmtone v0.1.1
 ## explicit; go 1.24.0
 github.com/charmbracelet/x/exp/charmtone
 # github.com/charmbracelet/x/term v0.2.2
@@ -119,7 +119,7 @@ github.com/cloudflare/circl/sign/slhdsa
 github.com/cloudflare/circl/simd/keccakf1600
 github.com/cloudflare/circl/xof
 github.com/cloudflare/circl/xof/k12
-# github.com/creativeprojects/go-selfupdate v1.7.0
+# github.com/creativeprojects/go-selfupdate v1.7.2
 ## explicit; go 1.26.0
 github.com/creativeprojects/go-selfupdate
 github.com/creativeprojects/go-selfupdate/internal
@@ -222,9 +222,9 @@ github.com/go-git/go-git/v6/x/storage
 # github.com/go-logfmt/logfmt v0.6.1
 ## explicit; go 1.21
 github.com/go-logfmt/logfmt
-# github.com/google/go-github/v86 v86.0.0
-## explicit; go 1.25.0
-github.com/google/go-github/v86/github
+# github.com/google/go-github/v93 v93.0.0
+## explicit; go 1.26.0
+github.com/google/go-github/v93/github
 # github.com/google/go-querystring v1.2.0
 ## explicit; go 1.13
 github.com/google/go-querystring/query
@@ -304,7 +304,7 @@ github.com/stretchr/testify/assert/yaml
 github.com/stretchr/testify/internal/difflib
 github.com/stretchr/testify/internal/spew
 github.com/stretchr/testify/require
-# github.com/ulikunitz/xz v0.5.17
+# github.com/ulikunitz/xz v0.5.18
 ## explicit; go 1.20
 github.com/ulikunitz/xz
 github.com/ulikunitz/xz/internal/hash
@@ -319,7 +319,7 @@ gitlab.com/gitlab-org/api/client-go
 # go.yaml.in/yaml/v3 v3.0.6
 ## explicit; go 1.16
 go.yaml.in/yaml/v3
-# golang.org/x/crypto v0.58.0
+# golang.org/x/crypto v0.60.0
 ## explicit; go 1.26.0
 golang.org/x/crypto/argon2
 golang.org/x/crypto/blake2b
@@ -346,7 +346,7 @@ golang.org/x/exp/slices
 golang.org/x/exp/slog
 golang.org/x/exp/slog/internal
 golang.org/x/exp/slog/internal/buffer
-# golang.org/x/net v0.61.0
+# golang.org/x/net v0.64.0
 ## explicit; go 1.26.0
 golang.org/x/net/internal/socks
 golang.org/x/net/proxy
@@ -354,7 +354,7 @@ golang.org/x/net/proxy
 ## explicit; go 1.26.0
 golang.org/x/oauth2
 golang.org/x/oauth2/internal
-# golang.org/x/sync v0.24.0
+# golang.org/x/sync v0.25.0
 ## explicit; go 1.26.0
 golang.org/x/sync/errgroup
 golang.org/x/sync/singleflight
@@ -364,10 +364,10 @@ golang.org/x/sys/cpu
 golang.org/x/sys/plan9
 golang.org/x/sys/unix
 golang.org/x/sys/windows
-# golang.org/x/term v0.47.0
+# golang.org/x/term v0.48.0
 ## explicit; go 1.26.0
 golang.org/x/term
-# golang.org/x/text v0.43.0
+# golang.org/x/text v0.44.0
 ## explicit; go 1.26.0
 golang.org/x/text/cases
 golang.org/x/text/internal
