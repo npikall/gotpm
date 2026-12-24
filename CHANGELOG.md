@@ -5,6 +5,54 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-24
+
+### 🚀 Features
+
+- *(init)* scaffold document projects or packages
+- run typst through a per-project pinned compiler (#93)
+- *(add)* only ask before adding a document project (#100)
+- *(cli)* add ls alias to list
+- *(compiler)* add install command
+- *(action)* add github actions to set up gotpm and publish
+
+### 🐛 Bug Fixes
+
+- *(font)* declare families by their proper name
+- resolve gosec findings from golangci-lint 2.16
+
+### 📚 Documentation
+
+- move the docs build into docs/
+- *(logo)* add logo to readme and documentation
+- slim down the readme
+- document the github actions
+- point contributing links at master
+- prepare the docs for v0.9.0
+- refresh the demo gif and drop the unused thumbnail
+
+### 🚜 Refactor
+
+- *(compiler)* highlight versions in messages
+- *(cli)* bullet the entries of list commands
+- *(release)* drop leading article from cask description
+
+### 🧪 Testing
+
+- cover gitcli, deps project, paths and ui helpers
+
+### 💼 Other
+
+- *(github)* convert issue templates to issue forms
+- move tool configs into .config/
+- bump go-selfupdate to v1.7.0 to drop x/crypto/openpgp
+- drop macos from the nix workflow
+- pin golangci-lint to v2.16.0
+- *(deps)* update go to 1.27.5 and patch dependencies
+- *(release)* replace deprecated cask post-install hook
+- *(release)* update goreleaser to 2.20.6 in the release workflow
+- *(release)* pass the github token to git-cliff
+
 ## [0.8.1] - 2026-11-01
 
 ### 🐛 Bug Fixes
@@ -27,6 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - lint workflows
 - *(govulncheck)* upload sarif to code scanning, run weekly
 - drop go-gitignore dependency
+- *(release)* v0.8.1
 
 ## [0.8.0] - 2026-10-17
 
@@ -874,6 +923,7 @@ improvements and bug fixes
 - update files
 - update release workflow, use git-changelog
 
+[0.9.0]: https://github.com/npikall/gotpm/compare/v0.8.1..v0.9.0
 [0.8.1]: https://github.com/npikall/gotpm/compare/v0.8.0..v0.8.1
 [0.8.0]: https://github.com/npikall/gotpm/compare/v0.7.0..v0.8.0
 [0.7.0]: https://github.com/npikall/gotpm/compare/v0.6.0..v0.7.0
