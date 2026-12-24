@@ -68,7 +68,7 @@ homebrew_casks:
       name: homebrew-tap
       token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     homepage: "https://github.com/npikall/gotpm"
-    description: "A minimal package manager for Typst"
+    description: "Minimal package manager for Typst"
     # the binaries are unsigned, so clear the quarantine attribute on
     # install to avoid Gatekeeper blocking them
     hooks:
