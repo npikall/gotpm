@@ -1,7 +1,6 @@
-// A declared dependency: pinned in gotpm.lock, installed by `gotpm sync`.
+// Declared dependencies: pinned in gotpm.lock, installed by `gotpm sync`.
 #import "@gotpm/codly:2.0.0" as codly
-// A local package: installed by `gotpm install ../greeter`.
-#import "@local/greeter:0.1.0": greet
+#import "@gotpm/greeter:0.1.0": greet
 // A Universe package: the compiler downloads it, `gotpm update` bumps it.
 #import "@preview/oxifmt:1.0.0": strfmt
 
@@ -14,7 +13,7 @@
 
 #greet("World")
 
-#strfmt("This report has {} fonts and {} dependency.", 2, 1)
+#strfmt("This report has {} fonts and {} dependencies.", 2, 2)
 
 ```sh
 gotpm sync
