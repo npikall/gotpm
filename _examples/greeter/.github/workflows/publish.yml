@@ -1,0 +1,36 @@
+# Publishes the package on every version tag.
+#
+# Copy this file to .github/workflows/ of a repository that holds the package at
+# its root. Create the environment "universe" there, and give it the secret
+# TYPST_PACKAGES_TOKEN: a token that can push to your fork of typst/packages.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish to the fork
+    runs-on: ubuntu-latest
+    environment: universe
+    permissions:
+      contents: read # to check out the package
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: npikall/gotpm@d7f66f56bbd0f55da672090142cd189f07018959 # v0.9.0
+        with:
+          version: v0.9.0
+      - name: Install the fonts the hooks need
+        run: gotpm sync --frozen
+      - uses: npikall/gotpm/publish@d7f66f56bbd0f55da672090142cd189f07018959 # v0.9.0
+        with:
+          token: ${{ secrets.TYPST_PACKAGES_TOKEN }}

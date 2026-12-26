@@ -1,0 +1,3 @@
+# .gitignore leaves the thumbnail out of the repository.
+# This line puts it back into the package.
+!thumbnail.png

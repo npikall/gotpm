@@ -72,6 +72,9 @@ warning: "thesis" is a document project, not a package: nothing is meant to impo
 info: installed @local/thesis:0.1.0
 ```
 
+The [`report` example](https://github.com/npikall/gotpm/tree/master/_examples/report) is a complete
+document project with a lock, pinned fonts and a pinned compiler.
+
 ## A worked example
 
 Add a repository. Everything it depends on comes along:

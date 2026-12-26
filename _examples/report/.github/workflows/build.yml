@@ -1,0 +1,34 @@
+# Compiles the document on every push.
+#
+# Copy this file to .github/workflows/ of a repository that holds the document
+# project at its root.
+name: Build
+
+on: push
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Compile the document
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read # to check out the document
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: npikall/gotpm@d7f66f56bbd0f55da672090142cd189f07018959 # v0.9.0
+        with:
+          version: v0.9.0
+      - name: Install the pinned packages and fonts
+        run: gotpm sync --frozen
+      # main.typ imports @local/greeter. HEAD is not pinned: for your own
+      # packages, use `gotpm add`, which pins a commit in gotpm.lock.
+      - name: Install the greeter package
+        run: gotpm install -r github.com/npikall/gotpm//_examples/greeter -n local -t HEAD
+      - run: gotpm run compile main.typ

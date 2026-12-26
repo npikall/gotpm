@@ -17,3 +17,9 @@ dist-extra/
 # local planning: specs and tickets
 specs/
 .scratch/
+
+# the manifests of the examples
+!_examples/**/typst.toml
+
+# the examples keep these files
+!_examples/**/.typstignore
