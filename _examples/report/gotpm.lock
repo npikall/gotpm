@@ -12,6 +12,18 @@
       "subdir": "",
       "direct": true,
       "required_by": null
+    },
+    {
+      "import": "@gotpm/greeter:0.1.0",
+      "name": "greeter",
+      "version": "0.1.0",
+      "namespace": "gotpm",
+      "url": "github.com/npikall/gotpm//_examples/greeter",
+      "revision": "63eec74578941bc28724aaea962801a8f79f435d",
+      "hash": "63eec74578941bc28724aaea962801a8f79f435d",
+      "subdir": "",
+      "direct": true,
+      "required_by": null
     }
   ],
   "fonts": [
@@ -117,7 +129,9 @@
         }
       ],
       "direct": true,
-      "required_by": null
+      "required_by": [
+        "@gotpm/greeter:0.1.0"
+      ]
     }
   ]
 }

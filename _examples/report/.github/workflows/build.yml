@@ -27,8 +27,4 @@ jobs:
           version: v0.9.0
       - name: Install the pinned packages and fonts
         run: gotpm sync --frozen
-      # main.typ imports @local/greeter. HEAD is not pinned: for your own
-      # packages, use `gotpm add`, which pins a commit in gotpm.lock.
-      - name: Install the greeter package
-        run: gotpm install -r github.com/npikall/gotpm//_examples/greeter -n local -t HEAD
       - run: gotpm run compile main.typ
