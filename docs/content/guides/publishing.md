@@ -147,6 +147,9 @@ which outranks them, or it never reaches the submission:
 !thumbnail.png
 ```
 
+The [`greeter` example](https://github.com/npikall/gotpm/tree/master/_examples/greeter)
+uses both hooks to render a thumbnail.
+
 ## From GitHub Actions
 
 The gotpm repository ships two actions. `npikall/gotpm` installs gotpm and puts

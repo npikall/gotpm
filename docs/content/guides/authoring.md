@@ -38,6 +38,9 @@ explicitly. If what you are starting is a thesis or a report rather than
 something others import, use `--doc` instead — see [managing
 dependencies](dependencies.md#starting-one).
 
+For a complete package, with the manifest keys the Universe asks for, see the
+[`greeter` example](https://github.com/npikall/gotpm/tree/master/_examples/greeter).
+
 ## Install it while you work on it
 
 Typst can only import a package that sits in the [package

@@ -1,0 +1,16 @@
+[package]
+name = "report"
+version = "0.1.0"
+entrypoint = "main.typ"
+compiler = "0.14.0"
+
+[tool.gotpm]
+kind = "document"
+compiler-pin = "0.15.1"
+dependencies = [
+  "@gotpm/codly:2.0.0",
+]
+fonts = [
+  "Lato",
+  "Fira Mono",
+]

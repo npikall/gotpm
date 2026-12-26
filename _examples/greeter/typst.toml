@@ -1,0 +1,23 @@
+[package]
+name = "greeter"
+version = "0.1.0"
+entrypoint = "lib.typ"
+# The Typst Universe asks for authors, a license and a description.
+authors = ["npikall"]
+license = "MIT"
+description = "Greet people by name."
+# The compiler floor: the lowest compiler this package compiles with.
+compiler = "0.14.0"
+# Files the repository keeps, but the package does not need.
+exclude = ["docs/", ".github/"]
+
+[tool.gotpm]
+compiler-pin = "0.15.1"
+fonts = [
+  "Lato",
+]
+# The Universe shows a thumbnail. Generate it for the publish only.
+pre-publish-hook = [
+  "gotpm run compile --root . --ppi 144 docs/thumbnail.typ thumbnail.png",
+]
+post-publish-hook = ["rm -f thumbnail.png"]
