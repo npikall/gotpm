@@ -58,3 +58,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_TAP_GITHUB_TOKEN: ${{ secrets.HOMEBREW_TAP_GITHUB_TOKEN }}
+
+  docs:
+    name: Start Documentation
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write # required to start the documentation workflow
+    steps:
+      # GitHub Pages only accepts deployments from master, not from a tag.
+      - run: gh workflow run docs.yml --ref master
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}

@@ -3,8 +3,15 @@ name: Test
 on:
   push:
     branches: [master]
+    paths: &paths
+      - "**.go"
+      - "go.mod"
+      - "go.sum"
+      - "vendor/**"
+      - ".github/workflows/test.yml"
   pull_request:
     branches: [master]
+    paths: *paths
 
 permissions: {}
 

@@ -3,8 +3,12 @@ name: govulncheck
 on:
   push:
     branches: [master]
-  pull_request:
-    branches: [master]
+    paths:
+      - "**.go"
+      - "go.mod"
+      - "go.sum"
+      - "vendor/**"
+      - ".github/workflows/govulncheck.yml"
   schedule:
     # Mondays at 0000
     - cron: "0 0 * * 1"
@@ -12,8 +16,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.base_ref == 'master' }}
+  group: ${{ github.workflow }}-${{ github.ref }}
 
 jobs:
   govulncheck:
