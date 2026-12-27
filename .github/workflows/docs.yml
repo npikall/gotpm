@@ -6,30 +6,24 @@ on:
     branches:
       - master
       - main
-    paths:
+    paths: &paths
       - "docs/**"
+      - "!docs/adr/**"
       - "CHANGELOG.md"
       - "CONTRIBUTING.md"
       - "README.md"
+      - "LICENSE"
       # The command reference embeds help text generated from the binary, so a
       # change to a command's help changes the site.
       - "cmd/**"
-      - "go.mod"
-      - "go.sum"
+      - ".github/workflows/docs.yml"
   pull_request:
-    paths:
-      - "docs/**"
-      - "CHANGELOG.md"
-      - "CONTRIBUTING.md"
-      - "README.md"
-      - "cmd/**"
-      - "go.mod"
-      - "go.sum"
+    paths: *paths
 
 permissions: {}
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -62,7 +56,7 @@ jobs:
   deploy:
     name: Deploy Documentation
     needs: build
-    if: github.event_name != 'pull_request'
+    if: github.event_name == 'workflow_dispatch'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -1,11 +1,14 @@
 name: golangci-lint
 on:
   push:
-    tags:
-      - v*
     branches:
       - master
+    paths: &paths
+      - "**.go"
+      - ".config/golangci.yml"
+      - ".github/workflows/lint.yml"
   pull_request:
+    paths: *paths
 
 permissions:
   contents: read
